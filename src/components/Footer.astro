@@ -1,0 +1,67 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="footer-left">
+    <span class="footer-name">Ignacio González Secadas</span>
+  </div>
+  <div class="footer-mid"></div>
+  <div class="footer-right">
+    <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    <span class="footer-year">{year}</span>
+  </div>
+</footer>
+
+<style>
+.footer {
+  display: grid;
+  grid-template-columns: 1fr 16px auto;
+  border-top: var(--border-thick);
+  height: 56px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  border-right: var(--border);
+}
+
+.footer-name {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-mid {
+  background: var(--red);
+  border-right: var(--border);
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 2rem;
+}
+
+.footer-right a {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+
+.footer-right a:hover { color: var(--red); }
+
+.footer-year {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #aaa;
+}
+</style>

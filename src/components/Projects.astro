@@ -1,0 +1,213 @@
+---
+interface Project {
+  num: string;
+  title: string;
+  description: string;
+  tags: string[];
+  github?: string;
+  year: string;
+  accent: string;
+}
+
+const projects: Project[] = [
+  {
+    num: '001',
+    title: 'DataStream Engine',
+    description: 'High-throughput data processing pipeline in C++ capable of handling millions of events/second. Lock-free queues, custom allocators, SIMD-optimized hot paths.',
+    tags: ['C++', 'SIMD', 'Lock-free', 'CMake'],
+    github: 'https://github.com/',
+    year: '2024',
+    accent: 'red',
+  },
+  {
+    num: '002',
+    title: 'PyQuery CLI',
+    description: 'Command-line tool for querying CSV, JSON, and Parquet files with a minimal SQL-like syntax. Hand-written recursive-descent parser, zero runtime dependencies.',
+    tags: ['Python', 'Parsing', 'CLI'],
+    github: 'https://github.com/',
+    year: '2024',
+    accent: 'blue',
+  },
+  {
+    num: '003',
+    title: 'Distributed Task Queue',
+    description: 'Lightweight task queue for Java microservices. At-least-once delivery, priority scheduling, dead-letter queue. PostgreSQL-backed with SKIP LOCKED for coordination.',
+    tags: ['Java', 'PostgreSQL', 'Spring Boot'],
+    github: 'https://github.com/',
+    year: '2023',
+    accent: 'yellow',
+  },
+];
+
+const accentMap: Record<string, string> = {
+  red: 'var(--red)',
+  blue: 'var(--blue)',
+  yellow: 'var(--yellow)',
+};
+---
+
+<section id="projects">
+  <div class="section-header">
+    <div class="section-tag">02 — Projects</div>
+  </div>
+
+  <div class="projects-list">
+    {projects.map((p) => (
+      <article class="project" style={`--accent-color: ${accentMap[p.accent]}`}>
+        <div class="proj-accent-bar"></div>
+
+        <div class="proj-num">{p.num}</div>
+
+        <div class="proj-body">
+          <h2 class="proj-title">{p.title}</h2>
+          <p class="proj-desc">{p.description}</p>
+          <div class="proj-tags">
+            {p.tags.map(t => <span class="tag">{t}</span>)}
+          </div>
+        </div>
+
+        <div class="proj-aside">
+          <span class="proj-year">{p.year}</span>
+          {p.github && (
+            <a href={p.github} target="_blank" rel="noopener" class="proj-link">
+              GitHub ↗
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+section { border-bottom: var(--border-thick); }
+
+.section-header {
+  border-bottom: var(--border);
+  padding: 1rem 2rem;
+  background: var(--black);
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 10px 80px 1fr 140px;
+  border-bottom: var(--border);
+  min-height: 180px;
+  transition: background 0.12s;
+}
+
+.project:last-child { border-bottom: none; }
+.project:hover { background: var(--gray); }
+
+.proj-accent-bar {
+  background: var(--accent-color);
+  border-right: var(--border);
+}
+
+.proj-num {
+  display: flex;
+  align-items: flex-start;
+  padding: 2rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: 0.04em;
+  color: #ccc;
+  border-right: var(--border);
+  line-height: 1;
+}
+
+.proj-body {
+  padding: 2rem 2.5rem;
+  border-right: var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.proj-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  color: var(--black);
+  line-height: 1;
+}
+
+.proj-desc {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: #444;
+  max-width: 60ch;
+  font-weight: 300;
+}
+
+.proj-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border: 2px solid var(--black);
+  background: var(--white);
+}
+
+.proj-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 2rem 1.5rem;
+}
+
+.proj-year {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #999;
+  font-weight: 400;
+}
+
+.proj-link {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.75rem;
+  border: var(--border);
+  background: var(--white);
+  transition: background 0.15s, color 0.15s;
+}
+
+.proj-link:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+@media (max-width: 700px) {
+  .project { grid-template-columns: 6px 1fr; grid-template-rows: auto auto; }
+  .proj-num { display: none; }
+  .proj-body { grid-column: 2; border-right: none; padding: 1.5rem; }
+  .proj-aside { grid-column: 2; flex-direction: row; padding: 0 1.5rem 1.5rem; }
+}
+</style>

@@ -1,0 +1,157 @@
+---
+interface Skill { name: string; level: number; }
+
+const languages: Skill[] = [
+  { name: 'Python', level: 95 },
+  { name: 'C++', level: 88 },
+  { name: 'Java', level: 85 },
+  { name: 'SQL', level: 78 },
+  { name: 'Bash', level: 72 },
+];
+
+const tools: Skill[] = [
+  { name: 'FastAPI', level: 90 },
+  { name: 'Spring Boot', level: 80 },
+  { name: 'NumPy / Pandas', level: 88 },
+  { name: 'Docker', level: 82 },
+  { name: 'PostgreSQL', level: 80 },
+  { name: 'Git', level: 92 },
+];
+---
+
+<section id="skills">
+  <div class="section-header">
+    <div class="section-tag">03 — Skills & Stack</div>
+  </div>
+
+  <div class="skills-grid">
+
+    <!-- Languages column -->
+    <div class="skills-col">
+      <div class="col-label">Languages</div>
+      <div class="skill-list">
+        {languages.map(s => (
+          <div class="skill-row">
+            <span class="skill-name">{s.name}</span>
+            <div class="bar-track">
+              <div class="bar-fill bar-red" style={`width: ${s.level}%`}></div>
+            </div>
+            <span class="skill-num">{s.level}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Divider blue block -->
+    <div class="skills-accent blue-block"></div>
+
+    <!-- Tools column -->
+    <div class="skills-col">
+      <div class="col-label">Frameworks & Tools</div>
+      <div class="skill-list">
+        {tools.map(s => (
+          <div class="skill-row">
+            <span class="skill-name">{s.name}</span>
+            <div class="bar-track">
+              <div class="bar-fill bar-blue" style={`width: ${s.level}%`}></div>
+            </div>
+            <span class="skill-num">{s.level}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+section { border-bottom: var(--border-thick); }
+
+.section-header {
+  border-bottom: var(--border);
+  padding: 1rem 2rem;
+  background: var(--black);
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 20px 1fr;
+}
+
+.skills-accent {
+  border-left: var(--border);
+  border-right: var(--border);
+}
+
+.blue-block { background: var(--blue); }
+
+.skills-col {
+  padding: 3rem 2.5rem;
+}
+
+.col-label {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 2rem;
+  color: var(--black);
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 36px;
+  align-items: center;
+  gap: 1rem;
+}
+
+.skill-name {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bar-track {
+  height: 6px;
+  background: var(--gray);
+  border: 2px solid var(--black);
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bar-red  { background: var(--red); }
+.bar-blue { background: var(--blue); }
+
+.skill-num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #888;
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .skills-accent { display: none; }
+  .skills-col { padding: 2rem 1.5rem; border-bottom: var(--border); }
+  .skill-row { grid-template-columns: 110px 1fr 30px; }
+}
+</style>
