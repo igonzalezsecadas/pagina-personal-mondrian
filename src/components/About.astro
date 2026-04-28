@@ -23,13 +23,13 @@
     </div>
 
     <div class="about-aside">
-      <div class="aside-blue"></div>
       <div class="aside-yellow">
-        <span class="aside-big-label">OPEN<br/>TO<br/>WORK</span>
+        <span class="aside-big-label">OPEN<br/>TO<br/>OFFERS</span>
       </div>
       <a href="/cv.pdf" download class="aside-cv">
-        ↓ Download CV
+        <u>↓ Download CV</u>
       </a>
+      <div class="aside-blue"></div>
     </div>
   </div>
 </section>
@@ -92,7 +92,6 @@ section { border-bottom: var(--border-thick); }
 .aside-yellow {
   flex: 1;
   background: var(--yellow);
-  border-top: var(--border-thick);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -102,6 +101,7 @@ section { border-bottom: var(--border-thick); }
 .aside-blue {
   flex: 0.3;
   background: var(--blue);
+  border-top: var(--border-thick);
 }
 
 .aside-big-label {
@@ -109,7 +109,6 @@ section { border-bottom: var(--border-thick); }
   font-size: 2rem;
   letter-spacing: 0.1em;
   line-height: 1.1;
-  text-align: center;
   color: var(--black);
 }
 
