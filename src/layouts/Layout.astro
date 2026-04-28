@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = 'Ignacio González Secadas — Software Developer',
-  description = 'Software Developer specializing in Python, C++, and Java.',
+  title = 'Ignacio González Secadas',
+  description = 'Software Developer.',
 } = Astro.props;
 ---
 
@@ -20,14 +20,36 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{title}</title>
   </head>
   <body>
-    <Nav />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+    <div class="page-frame">
+      <Nav />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
   </body>
 </html>
+
+<style>
+  .page-frame {
+    width: 60vw;
+    min-width: 320px;
+    margin: 0 auto;
+    border-left: var(--border-thick);
+    border-right: var(--border-thick);
+    min-height: 100vh;
+    position: relative;
+  }
+ 
+  @media (max-width: 900px) {
+    .page-frame {
+      width: 100%;
+      border-left: none;
+      border-right: none;
+    }
+  }
+</style

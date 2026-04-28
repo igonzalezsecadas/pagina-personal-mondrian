@@ -2,20 +2,21 @@
 ---
 <nav class="nav">
   <div class="nav-logo">
-    <span class="logo-text">IGS</span>
+    <a class="logo-text" href="/">Ignacio Gonzalez Secadas</a>
   </div>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="#blog">Blog</a></li>
   </ul>
 </nav>
 
 <style>
 .nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
+  position: sticky;
+  top: 0;
   z-index: 100;
   background: var(--white);
   border-bottom: var(--border-thick);
@@ -25,7 +26,7 @@
 }
 
 .nav-logo {
-  background: var(--black);
+  background: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -38,7 +39,7 @@
   font-family: var(--font-display);
   font-size: 1.6rem;
   letter-spacing: 0.08em;
-  color: var(--yellow);
+  color: var(--black);
 }
 
 .nav-links {

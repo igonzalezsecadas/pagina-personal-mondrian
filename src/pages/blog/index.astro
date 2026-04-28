@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const posts = await Astro.glob('./posts/*.md');
+const sorted = posts.sort((a, b) =>
+  new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
+);
+---
+<Layout title="Blog — Ignacio González Secadas">
+  <section id="blog-index">
+    <div class="section-header">
+      <div class="section-tag">Blog</div>
+    </div>
+
+    <div class="post-list">
+      {sorted.map((post) => (
+        <a href={post.url} class="post-row">
+          <span class="post-date">
+            {new Date(post.frontmatter.date).toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' })}
+          </span>
+          <span class="post-title">{post.frontmatter.title}</span>
+          <span class="post-tag">{post.frontmatter.tag}</span>
+          <span class="post-arrow">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* mismos estilos que BlogPreview — puedes extraerlos a global.css si quieres */
+  section { border-bottom: var(--border-thick); }
+  .section-header { border-bottom: var(--border); padding: 1rem 2rem; background: var(--black); }
+  .section-tag { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--yellow); }
+  .post-list { display: flex; flex-direction: column; }
+  .post-row { display: grid; grid-template-columns: 120px 1fr auto 40px; align-items: center; gap: 1.5rem; padding: 1.5rem 2rem; border-bottom: var(--border); transition: background 0.12s; }
+  .post-row:hover { background: var(--gray); }
+  .post-date { font-family: var(--font-mono); font-size: 0.65rem; color: #999; }
+  .post-title { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; }
+  .post-tag { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border: 2px solid var(--black); }
+  .post-arrow { font-size: 1rem; color: #aaa; transition: transform 0.15s, color 0.15s; }
+  .post-row:hover .post-arrow { transform: translateX(4px); color: var(--black); }
+</style>

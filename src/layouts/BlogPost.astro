@@ -1,0 +1,283 @@
+---
+import Layout from './Layout.astro';
+const { frontmatter } = Astro.props;
+
+const colorMap: Record<string, string> = {
+  red:    'var(--red)',
+  blue:   'var(--blue)',
+  yellow: 'var(--yellow)',
+};
+const accent = colorMap[frontmatter.color] ?? 'var(--black)';
+---
+<Layout title={`${frontmatter.title} — Ignacio González Secadas`}>
+  <article>
+
+    <!-- Section header — same as every section -->
+    <div class="post-section-header">
+      <div class="section-tag">Blog — {frontmatter.tag}</div>
+    </div>
+
+    <!-- Hero block — Mondrian grid -->
+    <div class="post-hero" style={`--accent: ${accent}`}>
+      <div class="post-accent-col"></div>
+      <div class="post-title-block">
+        <p class="post-label">// {frontmatter.tag}</p>
+        <h1 class="post-title">{frontmatter.title}</h1>
+      </div>
+      <div class="post-meta-col">
+        <div class="meta-item">
+          <span class="meta-label">Date</span>
+          <span class="meta-value">
+            {new Date(frontmatter.date).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Topic</span>
+          <span class="meta-value">{frontmatter.tag}</span>
+        </div>
+        <a href="/blog" class="meta-back">← All posts</a>
+      </div>
+    </div>
+
+    <!-- Color strip — like the hero strip -->
+    <div class="post-strip" style={`--accent: ${accent}`}>
+      <div class="strip-accent"></div>
+      <div class="strip-black"></div>
+      <div class="strip-gray"></div>
+    </div>
+
+    <!-- Body -->
+    <div class="post-layout">
+      <div class="post-body">
+        <slot />
+      </div>
+    </div>
+
+  </article>
+</Layout>
+
+<style>
+article { border-bottom: var(--border-thick); }
+
+/* ── Section header ── */
+.post-section-header {
+  border-bottom: var(--border);
+  padding: 1rem 2rem;
+  background: var(--black);
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+/* ── Hero grid ── */
+.post-hero {
+  display: grid;
+  grid-template-columns: 18px 1fr 220px;
+  border-bottom: var(--border-thick);
+  min-height: 260px;
+}
+
+.post-accent-col {
+  background: var(--accent);
+  border-right: var(--border);
+}
+
+.post-title-block {
+  padding: 3rem 3rem 3rem;
+  border-right: var(--border-thick);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.post-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  font-weight: 400;
+}
+
+.post-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--black);
+}
+
+.post-meta-col {
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.meta-value {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.meta-back {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.6rem 0.75rem;
+  border: var(--border);
+  text-align: center;
+  transition: background 0.15s, color 0.15s;
+  margin-top: auto;
+}
+
+.meta-back:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* ── Color strip ── */
+.post-strip {
+  display: flex;
+  height: 10px;
+  border-bottom: var(--border);
+}
+
+.strip-accent { flex: 2; background: var(--accent); border-right: var(--border); }
+.strip-black  { flex: 3; background: var(--black);  border-right: var(--border); }
+.strip-gray   { flex: 1; background: var(--gray); }
+
+/* ── Body ── */
+.post-layout {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+}
+
+.post-layout::before {
+  content: '';
+  border-right: var(--border);
+  background: var(--white);
+}
+
+.post-body {
+  padding: 3.5rem 3rem;
+  max-width: 68ch;
+}
+
+.post-body :global(h2) {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin: 3rem 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: var(--border-thick);
+}
+
+.post-body :global(h3) {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 2.5rem 0 0.75rem;
+}
+
+.post-body :global(p) {
+  font-size: 0.92rem;
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 1.25rem;
+  color: #333;
+}
+
+.post-body :global(code) {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--gray);
+  padding: 0.15rem 0.4rem;
+  border: var(--border);
+}
+
+.post-body :global(pre) {
+  background: var(--black);
+  color: var(--white);
+  padding: 1.75rem;
+  margin: 1.75rem 0;
+  overflow-x: auto;
+  border-left: 6px solid var(--accent, var(--red));
+}
+
+.post-body :global(pre code) {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: 0.82rem;
+}
+
+.post-body :global(a) {
+  border-bottom: 2px solid var(--red);
+  transition: background 0.12s, color 0.12s;
+}
+
+.post-body :global(a:hover) {
+  background: var(--red);
+  color: var(--white);
+}
+
+.post-body :global(blockquote) {
+  border-left: var(--border-xl);
+  padding: 1rem 1.5rem;
+  margin: 1.75rem 0;
+  background: var(--gray);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.post-body :global(ul), .post-body :global(ol) {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.post-body :global(li) {
+  font-size: 0.92rem;
+  line-height: 1.9;
+  font-weight: 300;
+  color: #333;
+  margin-bottom: 0.4rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .post-hero { grid-template-columns: 8px 1fr; }
+  .post-meta-col { display: none; }
+  .post-title-block { border-right: none; padding: 2rem 1.5rem; }
+  .post-body { padding: 2rem 1.5rem; }
+}
+</style>

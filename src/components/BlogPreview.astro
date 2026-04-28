@@ -1,0 +1,152 @@
+---
+const posts = await Astro.glob('../pages/blog/posts/*.md');
+const latest = posts
+  .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime())
+  .slice(0, 3);
+
+const colorMap: Record<string, string> = {
+  red:    'var(--red)',
+  blue:   'var(--blue)',
+  yellow: 'var(--yellow)',
+};
+---
+<section id="blog">
+  <div class="section-header">
+    <div class="section-tag">05 — Blog</div>
+  </div>
+
+  <div class="blog-grid">
+    {latest.map((post) => (
+      <a href={post.url} class="blog-card" style={`--card-accent: ${colorMap[post.frontmatter.color] ?? 'var(--black)'}`}>
+        <div class="blog-card-accent"></div>
+        <div class="blog-card-content">
+          <div class="blog-card-top">
+            <span class="blog-tag">{post.frontmatter.tag}</span>
+            <span class="blog-date">
+              {new Date(post.frontmatter.date).toLocaleDateString('en-GB', { year: 'numeric', month: 'short' })}
+            </span>
+          </div>
+          <span class="blog-title">{post.frontmatter.title}</span>
+          <span class="blog-arrow">→</span>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <a href="/blog" class="blog-all">
+    All posts →
+  </a>
+</section>
+
+<style>
+section { border-bottom: var(--border-thick); }
+
+.section-header {
+  border-bottom: var(--border);
+  padding: 1rem 2rem;
+  background: var(--black);
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: var(--border);
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  border-right: var(--border-thick);
+  transition: background 0.12s;
+}
+
+.blog-card:last-child { border-right: none; }
+.blog-card:hover { background: var(--gray); }
+
+.blog-card-accent {
+  height: 10px;
+  background: var(--card-accent);
+  border-bottom: var(--border);
+}
+
+.blog-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem 2rem;
+  min-height: 170px;
+}
+
+.blog-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.blog-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border: 2px solid var(--black);
+}
+
+.blog-date {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #999;
+}
+
+.blog-title {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.blog-arrow {
+  font-size: 1rem;
+  color: #aaa;
+  align-self: flex-end;
+  transition: transform 0.15s, color 0.15s;
+}
+
+.blog-card:hover .blog-arrow {
+  transform: translateX(4px);
+  color: var(--black);
+}
+
+.blog-all {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1.25rem 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+
+.blog-all:hover { background: var(--gray); }
+
+@media (max-width: 700px) {
+  .blog-grid { grid-template-columns: 1fr; }
+  .blog-card { border-right: none; border-bottom: var(--border); }
+  .blog-card:last-child { border-bottom: none; }
+}
+</style>
